@@ -1,0 +1,162 @@
+{
+  "module": null,
+  "total_proposals": 15,
+  "candidate_pass_count": 15,
+  "needs_review_count": 0,
+  "evaluated_proposals": [
+    {
+      "title": "Batch Parameter Validation",
+      "target_symbols": [
+        "batch",
+        "augment_usage_errors"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Context Meta-Data Query API",
+      "target_symbols": [
+        "meta"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Automatic Resource Cleanup via Context Manager",
+      "target_symbols": [
+        "with_resource",
+        "close"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "pass_env",
+      "target_symbols": [
+        "pass_context",
+        "pass_obj",
+        "make_pass_decorator"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "pass_config",
+      "target_symbols": [
+        "pass_meta_key",
+        "make_pass_decorator"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "pass_logger",
+      "target_symbols": [
+        "pass_context",
+        "make_pass_decorator"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Add a progress bar color picker",
+      "target_symbols": [
+        "progressbar",
+        "style"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Prompt with a timeout",
+      "target_symbols": [
+        "prompt"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Echo with automatic pager detection",
+      "target_symbols": [
+        "echo",
+        "echo_via_pager"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Environment Variable List Splitting Toggle",
+      "target_symbols": [
+        "split_envvar_value",
+        "convert_type"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Shell Completion for Custom Types via Decorator",
+      "target_symbols": [
+        "shell_complete",
+        "ParamType"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Automatic Metavar Generation for Complex Types",
+      "target_symbols": [
+        "get_metavar",
+        "ParamType"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Add Markdown\u2011style code block support",
+      "target_symbols": [
+        "write",
+        "indent",
+        "dedent",
+        "write_paragraph"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Support for inline ANSI color codes in help text",
+      "target_symbols": [
+        "write_text",
+        "write_paragraph",
+        "write"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    },
+    {
+      "title": "Dynamic column width calculation for definition lists",
+      "target_symbols": [
+        "write_dl",
+        "measure_table",
+        "iter_rows"
+      ],
+      "issues": [],
+      "rule_check_status": "candidate_pass",
+      "novelty_verified": false
+    }
+  ],
+  "warning": "Rule checks are preliminary. They do not establish novelty, correctness, or hackathon eligibility."
+}

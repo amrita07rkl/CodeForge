@@ -1,0 +1,23 @@
+CODEFORGE BASELINE VALIDATION
+
+Repository: pallets/click
+Local path: C:\CodeForge\repos\click
+Commit: 08b803cf32ceb2ae6a772c62d5da42757a897d44
+Commit message: Python 3.11 cleanups (#3921)
+
+Validation:
+Command: pytest
+
+Results:
+Passed: 2544
+Skipped: 108
+Expected failures: 1
+Unexpected failures: 0
+Deselected: 31000
+
+Execution time: 28.07 seconds
+Platform: Windows
+Python: 3.13.1
+
+Status: PASS
+Working tree: Clean at baseline
