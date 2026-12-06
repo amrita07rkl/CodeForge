@@ -1,0 +1,202 @@
+{
+  "repository": "pallets/click",
+  "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "total_tasks_checked": 5,
+  "reports": [
+    {
+      "title": "Batch Parameter Validation",
+      "source_module": "src/click/core.py",
+      "title_keywords": [
+        "batch",
+        "parameter",
+        "validation"
+      ],
+      "total_matching_lines": 1,
+      "category_summary": {
+        "source": 0,
+        "tests": 0,
+        "documentation": 0,
+        "other": 1
+      },
+      "evidence": [
+        {
+          "file": "CHANGES.md",
+          "category": "other",
+          "line": 998,
+          "matched_keywords": [
+            "parameter",
+            "validation"
+          ],
+          "snippet": "- Adjusted error message from parameter type validation to be more"
+        }
+      ],
+      "novelty_status": "requires_manual_review",
+      "warning": "Keyword overlap is not proof of implementation. Review actual code behavior before deciding novelty."
+    },
+    {
+      "title": "Echo with automatic pager detection",
+      "source_module": "src/click/termui.py",
+      "title_keywords": [
+        "automatic",
+        "detection",
+        "echo",
+        "pager"
+      ],
+      "total_matching_lines": 3,
+      "category_summary": {
+        "source": 0,
+        "tests": 1,
+        "documentation": 1,
+        "other": 1
+      },
+      "evidence": [
+        {
+          "file": "CHANGES.md",
+          "category": "other",
+          "line": 1593,
+          "matched_keywords": [
+            "automatic",
+            "detection"
+          ],
+          "snippet": "- Improved automatic short help detection to work better with dots"
+        },
+        {
+          "file": "docs\\utils.md",
+          "category": "documentation",
+          "line": 132,
+          "matched_keywords": [
+            "echo",
+            "pager"
+          ],
+          "snippet": "stripped depending on what the pager supports, exactly as {func}`echo` would do."
+        },
+        {
+          "file": "tests\\test_termui.py",
+          "category": "tests",
+          "line": 705,
+          "matched_keywords": [
+            "echo",
+            "pager"
+          ],
+          "snippet": "click.echo(\"middle\", file=pager)"
+        }
+      ],
+      "novelty_status": "requires_manual_review",
+      "warning": "Keyword overlap is not proof of implementation. Review actual code behavior before deciding novelty."
+    },
+    {
+      "title": "Automatic Metavar Generation for Complex Types",
+      "source_module": "src/click/types.py",
+      "title_keywords": [
+        "automatic",
+        "complex",
+        "generation",
+        "metavar",
+        "types"
+      ],
+      "total_matching_lines": 4,
+      "category_summary": {
+        "source": 1,
+        "tests": 0,
+        "documentation": 1,
+        "other": 2
+      },
+      "evidence": [
+        {
+          "file": "CHANGES.md",
+          "category": "other",
+          "line": 1205,
+          "matched_keywords": [
+            "automatic",
+            "generation"
+          ],
+          "snippet": "- Fix environment variable automatic generation for commands"
+        },
+        {
+          "file": "README.md",
+          "category": "other",
+          "line": 17,
+          "matched_keywords": [
+            "automatic",
+            "generation"
+          ],
+          "snippet": "-   Automatic help page generation"
+        },
+        {
+          "file": "docs\\index.md",
+          "category": "documentation",
+          "line": 21,
+          "matched_keywords": [
+            "automatic",
+            "generation"
+          ],
+          "snippet": "- automatic help page generation"
+        },
+        {
+          "file": "src\\click\\core.py",
+          "category": "source",
+          "line": 3930,
+          "matched_keywords": [
+            "metavar",
+            "types"
+          ],
+          "snippet": "# Types like ``Choice`` and ``DateTime`` already surround their metavar"
+        }
+      ],
+      "novelty_status": "requires_manual_review",
+      "warning": "Keyword overlap is not proof of implementation. Review actual code behavior before deciding novelty."
+    },
+    {
+      "title": "Dynamic column width calculation for definition lists",
+      "source_module": "src/click/formatting.py",
+      "title_keywords": [
+        "calculation",
+        "column",
+        "definition",
+        "dynamic",
+        "lists",
+        "width"
+      ],
+      "total_matching_lines": 1,
+      "category_summary": {
+        "source": 1,
+        "tests": 0,
+        "documentation": 0,
+        "other": 0
+      },
+      "evidence": [
+        {
+          "file": "src\\click\\formatting.py",
+          "category": "source",
+          "line": 248,
+          "matched_keywords": [
+            "column",
+            "width"
+          ],
+          "snippet": ":param col_max: the maximum width of the first column."
+        }
+      ],
+      "novelty_status": "requires_manual_review",
+      "warning": "Keyword overlap is not proof of implementation. Review actual code behavior before deciding novelty."
+    },
+    {
+      "title": "pass_config",
+      "source_module": "src/click/decorators.py",
+      "title_keywords": [
+        "config",
+        "pass"
+      ],
+      "total_matching_lines": 0,
+      "category_summary": {
+        "source": 0,
+        "tests": 0,
+        "documentation": 0,
+        "other": 0
+      },
+      "evidence": [],
+      "novelty_status": "requires_manual_review",
+      "warning": "Keyword overlap is not proof of implementation. Review actual code behavior before deciding novelty."
+    }
+  ],
+  "conclusion": "This is a targeted keyword evidence scan, not an automated proof of novelty."
+}

@@ -1,0 +1,220 @@
+{
+  "repository": "pallets/click",
+  "model": "openai/gpt-oss-20b",
+  "total_proposals": 15,
+  "proposals": [
+    {
+      "title": "Batch Parameter Validation",
+      "problem": "Users often need to validate a group of related options together, but current validation runs per option.",
+      "proposed_behavior": "Introduce a `@batch_validate` decorator that accepts a list of option names and a validation function. When the command runs, the decorator collects the values of the specified options, passes them to the validation function, and raises a single `BadParameter` if any constraint is violated. The decorator should be applied to the command function and should integrate with Click\u2019s existing error handling.",
+      "target_symbols": [
+        "batch",
+        "augment_usage_errors"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Create a command with two options, apply `@batch_validate(['opt1','opt2'], lambda v1,v2: v1<v2)`. Test that providing invalid pair raises a single error message, and that valid pair proceeds normally.",
+      "distinctiveness": "Unlike per-option validation, this groups multiple options into one coherent check, reducing repetitive code.",
+      "source_module": "src/click/core.py"
+    },
+    {
+      "title": "Context Meta-Data Query API",
+      "problem": "Developers need to inspect shared meta-data across nested contexts during debugging or dynamic behavior.",
+      "proposed_behavior": "Add a `get_meta(key, default=None)` method to the Context class that retrieves a value from the shared `meta` dictionary, optionally returning a default if the key is missing. This method should support dotted keys and raise a clear error if the key is not found and no default is provided.",
+      "target_symbols": [
+        "meta"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "low",
+      "testability": "Set a key in `ctx.meta` during a command, then call `ctx.get_meta('my.key')` in a subcommand and assert the value matches. Also test that missing key without default raises a `KeyError` with an informative message.",
+      "distinctiveness": "Provides a convenient, typed accessor for meta-data, unlike direct dictionary access which can be error-prone.",
+      "source_module": "src/click/core.py"
+    },
+    {
+      "title": "Automatic Resource Cleanup via Context Manager",
+      "problem": "Users often forget to close resources opened in commands, leading to leaks.",
+      "proposed_behavior": "Enhance the `with_resource` method to accept a context manager factory function that receives the current context and returns a context manager. The returned manager is automatically entered and its cleanup is tied to the context\u2019s lifecycle. This allows dynamic resource creation based on context state.",
+      "target_symbols": [
+        "with_resource",
+        "close"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Define a factory that opens a temporary file based on a context option. Use `ctx.with_resource(factory)` and verify that the file is closed when the command finishes, even if an exception occurs. Compare with manual `call_on_close` usage.",
+      "distinctiveness": "Extends `with_resource` to support factories, enabling context-aware resource management beyond static objects.",
+      "source_module": "src/click/core.py"
+    },
+    {
+      "title": "pass_env",
+      "problem": "CLI callbacks often need access to environment variables without manually fetching them.",
+      "proposed_behavior": "Introduce a :func:`pass_env` decorator that injects a dictionary of selected environment variables (or all if no key list is provided) as the first argument to the decorated function. It should support an optional `keys` parameter to specify which variables to pass and a `default` mapping for missing keys.",
+      "target_symbols": [
+        "pass_context",
+        "pass_obj",
+        "make_pass_decorator"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Create a dummy command decorated with :func:`pass_env`, set environment variables in the test, and assert that the callback receives the expected dictionary. Verify that missing keys use the default mapping and that the decorator preserves the original function signature and docstring.",
+      "distinctiveness": "Unlike :func:`pass_context` and :func:`pass_obj`, this decorator injects external state (environment) rather than context objects, and it offers selective key selection and defaults.",
+      "source_module": "src/click/decorators.py"
+    },
+    {
+      "title": "pass_config",
+      "problem": "Commands frequently need to load configuration from a file or object, but passing it manually is repetitive.",
+      "proposed_behavior": "Add a :func:`pass_config` decorator that loads a configuration object (e.g., a dict or a custom config class) from a file path specified in the context's meta or a default location. The decorator injects this object as the first argument to the callback. It should accept an optional `path` parameter to override the default location and a `loader` callable to parse the file.",
+      "target_symbols": [
+        "pass_meta_key",
+        "make_pass_decorator"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Write a test command decorated with :func:`pass_config`, provide a temporary config file, set the context meta to point to it, and assert that the callback receives the parsed configuration. Test that the loader can be overridden and that missing files raise a clear error.",
+      "distinctiveness": "This feature extends the meta-key passing pattern to complex objects loaded from disk, providing a higher-level abstraction than manually reading files in each command.",
+      "source_module": "src/click/decorators.py"
+    },
+    {
+      "title": "pass_logger",
+      "problem": "Injecting a logger into many callbacks leads to boilerplate code.",
+      "proposed_behavior": "Introduce a :func:`pass_logger` decorator that creates or retrieves a :class:`logging.Logger` instance based on the command name or a custom name provided via a `name` parameter. The logger is passed as the first argument to the decorated function. It should support optional `level` and `formatter` parameters to configure the logger on first use.",
+      "target_symbols": [
+        "pass_context",
+        "make_pass_decorator"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Define a command with :func:`pass_logger`, invoke it, and capture the logger output using a custom handler. Verify that the logger name matches the command name or the provided custom name, that the level is set correctly, and that the decorator preserves the original function signature and docstring.",
+      "distinctiveness": "While :func:`pass_context` passes the entire context, this decorator focuses solely on providing a ready-to-use logger, reducing repetitive logger setup code across commands.",
+      "source_module": "src/click/decorators.py"
+    },
+    {
+      "title": "Add a progress bar color picker",
+      "problem": "Users want to customize progress bar colors without editing code",
+      "proposed_behavior": "Introduce a `progressbar_color` keyword that accepts a tuple of (fg, bg) or a named color, applying it to the bar template via style. The function would internally call `style` on the bar characters.",
+      "target_symbols": [
+        "progressbar",
+        "style"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Create a dummy iterable, call progressbar with the new keyword, capture stdout and assert ANSI codes for the specified colors are present.",
+      "distinctiveness": "Focuses on color customization, unlike other proposals which target input or output features.",
+      "source_module": "src/click/termui.py"
+    },
+    {
+      "title": "Prompt with a timeout",
+      "problem": "CLI tools need to avoid hanging when waiting for user input",
+      "proposed_behavior": "Add an optional `timeout` parameter to `prompt` that raises a custom `Timeout` exception if no input is received within the specified seconds. The prompt would use `select` or a timer to enforce the limit.",
+      "target_symbols": [
+        "prompt"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "high",
+      "testability": "Mock stdin and use a timer to trigger timeout, assert exception raised and message displayed.",
+      "distinctiveness": "Introduces time-based control, distinct from confirmation or color features.",
+      "source_module": "src/click/termui.py"
+    },
+    {
+      "title": "Echo with automatic pager detection",
+      "problem": "Large output should automatically use a pager when appropriate",
+      "proposed_behavior": "Enhance `echo` to accept a `pager` boolean. When True and output is a terminal, it routes text through `echo_via_pager`; otherwise it behaves like normal echo. This keeps existing API but adds convenience.",
+      "target_symbols": [
+        "echo",
+        "echo_via_pager"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "low",
+      "testability": "Call echo with pager=True in a terminal-like environment and verify that the output is piped to the pager context manager, checking that the pager file is used.",
+      "distinctiveness": "Adds automatic pager integration to echo, separate from progress bar and prompt enhancements.",
+      "source_module": "src/click/termui.py"
+    },
+    {
+      "title": "Environment Variable List Splitting Toggle",
+      "problem": "Users want to control how lists from environment variables are split, especially when values contain leading/trailing separators.",
+      "proposed_behavior": "Add a class attribute `envvar_splitter` to `ParamType` that can be set to a custom callable or `None`. When `None`, whitespace splitting is used; otherwise, the callable receives the raw string and returns a list of items. The default behavior remains unchanged, but users can override it per parameter type.",
+      "target_symbols": [
+        "split_envvar_value",
+        "convert_type"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Create a custom ParamType subclass with a custom splitter, set an envvar, and assert that the resulting list matches the expected split. Also test the default whitespace behavior with leading/trailing spaces.",
+      "distinctiveness": "Unlike the existing `split_envvar_value` which only handles a single splitter, this proposal allows per-type custom split logic, enabling more flexible parsing of complex envvar values.",
+      "source_module": "src/click/types.py"
+    },
+    {
+      "title": "Shell Completion for Custom Types via Decorator",
+      "problem": "Developers creating custom `ParamType` subclasses often need to expose shell completion but must manually implement `shell_complete` each time.",
+      "proposed_behavior": "Introduce a decorator `@click.shell_completer` that can be applied to a function returning a list of `CompletionItem`s. The decorator registers the function as the `shell_complete` method for the decorated `ParamType` subclass, automatically handling the `ctx`, `param`, and `incomplete` arguments. This reduces boilerplate and encourages reuse.",
+      "target_symbols": [
+        "shell_complete",
+        "ParamType"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Define a custom ParamType, decorate a completion function, invoke shell completion via a mock context, and verify the returned items match expectations. Also test that the decorator correctly sets the method on the class.",
+      "distinctiveness": "This differs from the current manual implementation by providing a declarative way to attach completion logic, improving readability and reducing repetitive code.",
+      "source_module": "src/click/types.py"
+    },
+    {
+      "title": "Automatic Metavar Generation for Complex Types",
+      "problem": "Complex or nested types (e.g., lists of tuples) lack clear metavars, making help messages confusing.",
+      "proposed_behavior": "Extend `get_metavar` to introspect `ParamType` subclasses that contain other types (e.g., `Choice`, `Tuple`, `List`) and generate a composite metavar string that reflects the nested structure (e.g., `CHOICE1|CHOICE2 [ITEM1, ITEM2]`). Provide a flag `auto_metavar=True` on `ParamType` to enable this behavior by default.",
+      "target_symbols": [
+        "get_metavar",
+        "ParamType"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "high",
+      "testability": "Create nested ParamType instances, enable `auto_metavar`, and assert that the generated metavar string matches the expected composite format. Compare against the default single-level metavar to ensure the new logic is applied.",
+      "distinctiveness": "Unlike the current simple metavar fallback, this proposal offers richer, automatically generated metavars for nested types, enhancing user-facing documentation.",
+      "source_module": "src/click/types.py"
+    },
+    {
+      "title": "Add Markdown\u2011style code block support",
+      "problem": "CLI help often includes code snippets that should be visually distinguished; users want a simple way to format them as fenced code blocks.",
+      "proposed_behavior": "Introduce a new method `write_code_block(text, language=None)` that writes a fenced code block using triple backticks. If `language` is provided, it is added after the opening backticks. The method should preserve existing indentation and wrap the block appropriately for the current terminal width.",
+      "target_symbols": [
+        "write",
+        "indent",
+        "dedent",
+        "write_paragraph"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Create a mock buffer, call `write_code_block` with sample text and verify that the output contains the correct backticks, optional language tag, and that the text is wrapped to the terminal width. Compare against a pre\u2011computed expected string.",
+      "distinctiveness": "Unlike `write_text`, which rewraps paragraphs, this proposal adds a dedicated formatting style for code, a feature not currently represented by any existing symbol.",
+      "source_module": "src/click/formatting.py"
+    },
+    {
+      "title": "Support for inline ANSI color codes in help text",
+      "problem": "Users want to highlight parts of help messages (e.g., options, examples) using colors without manually inserting ANSI escape sequences.",
+      "proposed_behavior": "Add a helper `colorize(text, color)` that wraps `text` with ANSI escape codes for the specified color. Update `write_text` and `write_paragraph` to accept an optional `color` parameter and apply `colorize` before writing. The color codes should be stripped when the output is not a TTY.",
+      "target_symbols": [
+        "write_text",
+        "write_paragraph",
+        "write"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Test by capturing output with a fake TTY flag, ensuring that color codes appear when enabled and are omitted otherwise. Verify that wrapped text retains correct width calculations.",
+      "distinctiveness": "This extends existing text writing functions with optional styling, whereas the other proposals add new structural formatting (code blocks, tables).",
+      "source_module": "src/click/formatting.py"
+    },
+    {
+      "title": "Dynamic column width calculation for definition lists",
+      "problem": "When displaying options or commands, the first column width should adapt to the longest term to avoid unnecessary whitespace and improve readability.",
+      "proposed_behavior": "Enhance `write_dl` to accept an optional `auto_col_max` flag. When true, the function calculates the maximum width of the first column from `rows` and uses that as `col_max`, overriding any provided value. This ensures optimal spacing without manual tuning.",
+      "target_symbols": [
+        "write_dl",
+        "measure_table",
+        "iter_rows"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "low",
+      "testability": "Provide a set of rows with varying term lengths, call `write_dl` with `auto_col_max=True`, and assert that the resulting output aligns columns correctly. Compare against a manually computed expected alignment.",
+      "distinctiveness": "Unlike the previous proposals, this focuses on improving layout calculation for existing definition lists rather than adding new content types or styling.",
+      "source_module": "src/click/formatting.py"
+    }
+  ]
+}

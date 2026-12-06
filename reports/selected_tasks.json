@@ -1,0 +1,112 @@
+{
+  "repository": "pallets/click",
+  "input_proposal_count": 15,
+  "selected_task_count": 5,
+  "selection_method": "One proposal per source module, greedy lexical Jaccard diversity with completeness scoring.",
+  "selected_proposals": [
+    {
+      "title": "Batch Parameter Validation",
+      "problem": "Users often need to validate a group of related options together, but current validation runs per option.",
+      "proposed_behavior": "Introduce a `@batch_validate` decorator that accepts a list of option names and a validation function. When the command runs, the decorator collects the values of the specified options, passes them to the validation function, and raises a single `BadParameter` if any constraint is violated. The decorator should be applied to the command function and should integrate with Click\u2019s existing error handling.",
+      "target_symbols": [
+        "batch",
+        "augment_usage_errors"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Create a command with two options, apply `@batch_validate(['opt1','opt2'], lambda v1,v2: v1<v2)`. Test that providing invalid pair raises a single error message, and that valid pair proceeds normally.",
+      "distinctiveness": "Unlike per-option validation, this groups multiple options into one coherent check, reducing repetitive code.",
+      "source_module": "src/click/core.py"
+    },
+    {
+      "title": "Echo with automatic pager detection",
+      "problem": "Large output should automatically use a pager when appropriate",
+      "proposed_behavior": "Enhance `echo` to accept a `pager` boolean. When True and output is a terminal, it routes text through `echo_via_pager`; otherwise it behaves like normal echo. This keeps existing API but adds convenience.",
+      "target_symbols": [
+        "echo",
+        "echo_via_pager"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "low",
+      "testability": "Call echo with pager=True in a terminal-like environment and verify that the output is piped to the pager context manager, checking that the pager file is used.",
+      "distinctiveness": "Adds automatic pager integration to echo, separate from progress bar and prompt enhancements.",
+      "source_module": "src/click/termui.py"
+    },
+    {
+      "title": "Automatic Metavar Generation for Complex Types",
+      "problem": "Complex or nested types (e.g., lists of tuples) lack clear metavars, making help messages confusing.",
+      "proposed_behavior": "Extend `get_metavar` to introspect `ParamType` subclasses that contain other types (e.g., `Choice`, `Tuple`, `List`) and generate a composite metavar string that reflects the nested structure (e.g., `CHOICE1|CHOICE2 [ITEM1, ITEM2]`). Provide a flag `auto_metavar=True` on `ParamType` to enable this behavior by default.",
+      "target_symbols": [
+        "get_metavar",
+        "ParamType"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "high",
+      "testability": "Create nested ParamType instances, enable `auto_metavar`, and assert that the generated metavar string matches the expected composite format. Compare against the default single-level metavar to ensure the new logic is applied.",
+      "distinctiveness": "Unlike the current simple metavar fallback, this proposal offers richer, automatically generated metavars for nested types, enhancing user-facing documentation.",
+      "source_module": "src/click/types.py"
+    },
+    {
+      "title": "Dynamic column width calculation for definition lists",
+      "problem": "When displaying options or commands, the first column width should adapt to the longest term to avoid unnecessary whitespace and improve readability.",
+      "proposed_behavior": "Enhance `write_dl` to accept an optional `auto_col_max` flag. When true, the function calculates the maximum width of the first column from `rows` and uses that as `col_max`, overriding any provided value. This ensures optimal spacing without manual tuning.",
+      "target_symbols": [
+        "write_dl",
+        "measure_table",
+        "iter_rows"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "low",
+      "testability": "Provide a set of rows with varying term lengths, call `write_dl` with `auto_col_max=True`, and assert that the resulting output aligns columns correctly. Compare against a manually computed expected alignment.",
+      "distinctiveness": "Unlike the previous proposals, this focuses on improving layout calculation for existing definition lists rather than adding new content types or styling.",
+      "source_module": "src/click/formatting.py"
+    },
+    {
+      "title": "pass_config",
+      "problem": "Commands frequently need to load configuration from a file or object, but passing it manually is repetitive.",
+      "proposed_behavior": "Add a :func:`pass_config` decorator that loads a configuration object (e.g., a dict or a custom config class) from a file path specified in the context's meta or a default location. The decorator injects this object as the first argument to the callback. It should accept an optional `path` parameter to override the default location and a `loader` callable to parse the file.",
+      "target_symbols": [
+        "pass_meta_key",
+        "make_pass_decorator"
+      ],
+      "novelty_status": "requires_upstream_verification",
+      "complexity": "medium",
+      "testability": "Write a test command decorated with :func:`pass_config`, provide a temporary config file, set the context meta to point to it, and assert that the callback receives the parsed configuration. Test that the loader can be overridden and that missing files raise a clear error.",
+      "distinctiveness": "This feature extends the meta-key passing pattern to complex objects loaded from disk, providing a higher-level abstraction than manually reading files in each command.",
+      "source_module": "src/click/decorators.py"
+    }
+  ],
+  "selection_details": [
+    {
+      "title": "Batch Parameter Validation",
+      "source_module": "src/click/core.py",
+      "quality_score": 7,
+      "maximum_similarity_to_previous": 0.0
+    },
+    {
+      "title": "Echo with automatic pager detection",
+      "source_module": "src/click/termui.py",
+      "quality_score": 7,
+      "maximum_similarity_to_previous": 0.037
+    },
+    {
+      "title": "Automatic Metavar Generation for Complex Types",
+      "source_module": "src/click/types.py",
+      "quality_score": 7,
+      "maximum_similarity_to_previous": 0.035
+    },
+    {
+      "title": "Dynamic column width calculation for definition lists",
+      "source_module": "src/click/formatting.py",
+      "quality_score": 7,
+      "maximum_similarity_to_previous": 0.061
+    },
+    {
+      "title": "pass_config",
+      "source_module": "src/click/decorators.py",
+      "quality_score": 6,
+      "maximum_similarity_to_previous": 0.063
+    }
+  ],
+  "warning": "Lexical similarity is not semantic verification. Selected proposals still require manual review, upstream novelty checks, feasibility checks, and test validation."
+}
